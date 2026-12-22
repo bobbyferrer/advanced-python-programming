@@ -47,6 +47,7 @@ Continue your own project from Lab 5 and follow the Lab 6 worksheet. If your Par
 
 - After Checkpoint 3, compare with [checkpoint-3](checkpoint-3).
 - After Checkpoint 4, compare with [checkpoint-4](checkpoint-4).
+- Challenge answer: [lab-6-challenge-solution](lab-6-challenge-solution) has the two files that change. Copy them over the same files in `checkpoint-4`.
 
 The worksheet and slides call the finished app the `part-2` folder of the PesoWallet repository. It is the same code as `checkpoint-4`.
 

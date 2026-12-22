@@ -56,5 +56,6 @@ Start with an empty folder and follow the Lab 5 worksheet. Use this code to comp
 - After Checkpoint 2, compare with [checkpoint-2](checkpoint-2).
 - `style.css` is in [checkpoint-1/wallet/static/wallet/css](checkpoint-1/wallet/static/wallet/css). Copy it; you don't have to type it.
 - The sample data is [sample_wallet.json](checkpoint-2/wallet/fixtures/sample_wallet.json).
+- Challenge answer: [lab-5-challenge-solution](lab-5-challenge-solution) has the two files that change. Copy them over the same files in `checkpoint-2`.
 
 The worksheet and slides call the finished Part 1 the `part-1` folder of the PesoWallet repository. It is the same code as `checkpoint-2`.
