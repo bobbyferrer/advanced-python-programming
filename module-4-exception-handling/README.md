@@ -13,7 +13,10 @@ problem, then compare with the `_fixed.py` file.
 
 > A traceback shows line numbers one higher than on the slides, because each file here starts with a comment that names its slide.
 
-**Exercise:** [Lab 4: E-wallet that handles every bad payment](lab-4)
+**Exercises**
+
+- [Lab 4: E-wallet that handles every bad payment](lab-4) and [its answers, explained](lab-4/solution)
+- [Try it yourself: 3 short tasks](try-it-yourself), each with an explained answer
 
 ### Start here
 
@@ -88,6 +91,8 @@ problem, then compare with the `_fixed.py` file.
 | 57 | A custom `__init__` without super(): strange message | [slide57_custom_mistake_2_wrong.py](topic-08-custom-exceptions/slide57_custom_mistake_2_wrong.py)<br>[slide57_custom_mistake_2_fixed.py](topic-08-custom-exceptions/slide57_custom_mistake_2_fixed.py) |
 
 ### Try it yourself: answers
+
+The tasks and the explanations are on the [Try it yourself page](try-it-yourself).
 
 | Slide | What it shows | File |
 |---|---|---|

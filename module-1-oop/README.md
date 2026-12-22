@@ -11,7 +11,10 @@ python3 slide21_class_example.py     # macOS / Linux
 Files that end in `_wrong.py` show a common mistake **on purpose**: they crash or print the wrong answer. Run them to see the
 problem, then compare with the `_fixed.py` file.
 
-**Exercise:** [Lab 1: Sari-sari store inventory](lab-1)
+**Exercises**
+
+- [Lab 1: Sari-sari store inventory](lab-1) and [its answers, explained](lab-1/solution)
+- [Try it yourself: 3 short tasks](try-it-yourself), each with an explained answer
 
 ### Topic 2: What is an Object?
 
@@ -102,6 +105,8 @@ problem, then compare with the `_fixed.py` file.
 | 76 | Sort a list of objects with key= | [slide76_gf_sort.py](extras/slide76_gf_sort.py) |
 
 ### Try it yourself: answers
+
+The tasks and the explanations are on the [Try it yourself page](try-it-yourself).
 
 | Slide | What it shows | File |
 |---|---|---|

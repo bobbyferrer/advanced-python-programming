@@ -7,7 +7,7 @@ You finish the e-wallet as **PesoWallet Part 2**. Each project folder below is c
 | [checkpoint-3](checkpoint-3) | 10-38 | History page with filters, receipt and contact pages, wallet rules with custom exceptions |
 | [cash-in-version-1](cash-in-version-1) | 43-47 | Checkpoint 3 plus the first, short version of the Cash in form |
 | [checkpoint-4](checkpoint-4) | 51-67 | Cash in and Send money with validation, error and success messages, and logging. **The finished app** |
-| [try-it-yourself](try-it-yourself) | 80-82 | Answers to the three practice tasks. These are parts of files, to paste into your project |
+| [try-it-yourself](try-it-yourself) | 80-82 | Three short practice tasks, each with an explained answer |
 
 ## Run a project
 
@@ -42,7 +42,9 @@ Run the automatic tests with `python manage.py test`.
 
 ## Lab 6: Build PesoWallet Part 2
 
-Continue your own project from Lab 5 and follow the Lab 6 worksheet. If your Part 1 is not finished, start from
+**[Open the full Lab 6 exercise](lab-6)**, then check **[the answers, explained](lab-6/solution)**.
+
+Continue your own project from Lab 5 and follow the steps. If your Part 1 is not finished, start from
 [Module 5, checkpoint-2](../module-5-django-foundations/checkpoint-2).
 
 - After Checkpoint 3, compare with [checkpoint-3](checkpoint-3).

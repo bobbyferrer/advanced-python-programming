@@ -11,7 +11,7 @@ Each folder below is a complete project that runs by itself, saved at one point 
 | [checkpoint-1](checkpoint-1) | 42-47 | Styled home page: `base.html`, CSS and `TemplateView`, with sample data |
 | [checkpoint-2](checkpoint-2) | 54-81 | Models, admin and contact photos; the home page reads the database. **End of Part 1** |
 | [sample-photos](sample-photos) | | Pictures to upload for your contacts |
-| [try-it-yourself](try-it-yourself) | 91-93 | Answers to the three practice tasks. These are parts of files, to paste into your project |
+| [try-it-yourself](try-it-yourself) | 91-93 | Three short practice tasks, each with an explained answer |
 
 ## Run a project
 
@@ -50,7 +50,9 @@ If you see *no such table*, you skipped `migrate`. If you see *No module named '
 
 ## Lab 5: Build PesoWallet Part 1
 
-Start with an empty folder and follow the Lab 5 worksheet. Use this code to compare with yours:
+**[Open the full Lab 5 exercise](lab-5)**, then check **[the answers, explained](lab-5/solution)**.
+
+Start with an empty folder and follow the steps. Use this code to compare with yours:
 
 - After Checkpoint 1, compare with [checkpoint-1](checkpoint-1).
 - After Checkpoint 2, compare with [checkpoint-2](checkpoint-2).

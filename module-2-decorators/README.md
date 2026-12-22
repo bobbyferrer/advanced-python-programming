@@ -11,7 +11,10 @@ python3 slide10_ca_example.py     # macOS / Linux
 Files that end in `_wrong.py` show a common mistake **on purpose**: they crash or print the wrong answer. Run them to see the
 problem, then compare with the `_fixed.py` file.
 
-**Exercise:** [Lab 2: Upgrade the store inventory](lab-2)
+**Exercises**
+
+- [Lab 2: Upgrade the store inventory](lab-2) and [its answers, explained](lab-2/solution)
+- [Try it yourself: 3 short tasks](try-it-yourself), each with an explained answer
 
 ### Start here
 
@@ -64,6 +67,8 @@ problem, then compare with the `_fixed.py` file.
 | 53 | A list default in a dataclass | [slide53_gx_dc_mistake_wrong.py](extras/slide53_gx_dc_mistake_wrong.py)<br>[slide53_gx_dc_mistake_fixed.py](extras/slide53_gx_dc_mistake_fixed.py) |
 
 ### Try it yourself: answers
+
+The tasks and the explanations are on the [Try it yourself page](try-it-yourself).
 
 | Slide | What it shows | File |
 |---|---|---|

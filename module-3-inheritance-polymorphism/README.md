@@ -11,7 +11,10 @@ python3 slide10_inh_example.py     # macOS / Linux
 Files that end in `_wrong.py` show a common mistake **on purpose**: they crash or print the wrong answer. Run them to see the
 problem, then compare with the `_fixed.py` file.
 
-**Exercise:** [Lab 3: Jeepney, tricycle and bus fare calculator](lab-3)
+**Exercises**
+
+- [Lab 3: Jeepney, tricycle and bus fare calculator](lab-3) and [its answers, explained](lab-3/solution)
+- [Try it yourself: 3 short tasks](try-it-yourself), each with an explained answer
 
 ### Start here
 
@@ -70,6 +73,8 @@ problem, then compare with the `_fixed.py` file.
 | 52 | Mixin on the wrong side: the discount never runs | [slide52_gz_mixin_mistake_wrong.py](extras/slide52_gz_mixin_mistake_wrong.py)<br>[slide52_gz_mixin_mistake_fixed.py](extras/slide52_gz_mixin_mistake_fixed.py) |
 
 ### Try it yourself: answers
+
+The tasks and the explanations are on the [Try it yourself page](try-it-yourself).
 
 | Slide | What it shows | File |
 |---|---|---|
