@@ -1,0 +1,14 @@
+# Module 3, slide 26: Forgetting super().__init__() (wrong on purpose)
+class Product:
+    def __init__(self, name, price):
+        self.name = name
+        self.price = price
+
+
+class PerishableProduct(Product):
+    def __init__(self, name, price, expiry):
+        self.expiry = expiry
+
+
+milk = PerishableProduct("Fresh Milk", 95, "Dec 20")
+print(milk.name)

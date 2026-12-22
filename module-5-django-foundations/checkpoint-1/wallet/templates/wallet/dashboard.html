@@ -1,0 +1,18 @@
+{% extends "wallet/base.html" %}
+
+{% block title %}Home · PesoWallet{% endblock %}
+
+{% block content %}
+<section class="balance-card">
+  <p>Hello, {{ wallet.owner }}</p>
+  <p class="balance">₱{{ wallet.balance }}</p>
+</section>
+<section class="card">
+  <h2>Recent activity</h2>
+  {% for tx in recent %}
+    <p class="tx-row">{{ tx.title }} · ₱{{ tx.amount }}</p>
+  {% empty %}
+    <p>No transactions yet.</p>
+  {% endfor %}
+</section>
+{% endblock %}

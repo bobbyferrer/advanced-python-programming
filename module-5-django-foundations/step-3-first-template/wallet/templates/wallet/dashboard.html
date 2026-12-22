@@ -1,0 +1,18 @@
+<!-- wallet/templates/wallet/dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PesoWallet</title>
+</head>
+<body>
+  <h1>Hello, {{ wallet.owner }}</h1>
+  <p>Balance: ₱{{ wallet.balance }}</p>
+  {% for tx in recent %}
+    <p>{{ tx.title }} · ₱{{ tx.amount }}</p>
+  {% empty %}
+    <p>No transactions yet.</p>
+  {% endfor %}
+  <p>{{ recent|length }} recent transactions</p>
+</body>
+</html>

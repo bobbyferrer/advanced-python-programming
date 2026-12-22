@@ -1,0 +1,9 @@
+<!-- file: wallet/templates/wallet/dashboard.html -->
+<h2>Send again · {{ contacts|length }} contacts</h2>
+
+<!-- … and inside {% for tx in recent %} … -->
+<span class="tx-main">
+  <strong>{{ tx.title }}</strong>
+  <small>{{ tx.get_kind_display }} ·
+         {{ tx.created_at|date:"M j, Y" }}</small>
+</span>

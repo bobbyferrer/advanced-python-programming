@@ -1,0 +1,13 @@
+<!-- wallet/templates/wallet/contact_detail.html -->
+{% block content %}
+<p><a href="{% url 'wallet:dashboard' %}">← Back to home</a></p>
+
+<section class="card profile">
+  …
+</section>
+
+<section class="card">
+  <h2>Money sent to {{ contact.name }}</h2>
+  <p class="muted">{{ transactions|length }}
+    transfer{{ transactions|length|pluralize }}</p>
+  <ul class="tx-list">
