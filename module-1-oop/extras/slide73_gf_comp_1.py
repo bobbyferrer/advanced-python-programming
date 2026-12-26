@@ -18,7 +18,10 @@ class Store:
         self.products.append(product)
 
     def total_value(self):
-        return sum(p.value() for p in self.products)
+        total = 0
+        for product in self.products:
+            total = total + product.value()
+        return total
 
 
 store = Store("Nena")

@@ -9,7 +9,7 @@ Write a class `MenuItem` with `name` and `price`. Add `__str__` so `print` shows
 <details>
 <summary><b>Show the answer and why it works</b></summary>
 
-File: [slide84_answer_1.py](slide84_answer_1.py). Tasks 1 and 2 share one file.
+File: [slide86_answer_1.py](slide86_answer_1.py). Tasks 1 and 2 share one file.
 
 ```python
 class MenuItem:
@@ -58,7 +58,7 @@ Add a method `discounted_price()` that returns the price with 20% off. Print it 
 <details>
 <summary><b>Show the answer and why it works</b></summary>
 
-File: [slide84_answer_1.py](slide84_answer_1.py), inside the class:
+File: [slide86_answer_1.py](slide86_answer_1.py), inside the class:
 
 ```python
     def discounted_price(self):
@@ -100,7 +100,7 @@ print(a.balance, a is b, a is c, a == c)
 <details>
 <summary><b>Show the answer and why it works</b></summary>
 
-File: [slide85_answer_3.py](slide85_answer_3.py).
+File: [slide87_answer_3.py](slide87_answer_3.py).
 
 ```python
 class Wallet:

@@ -20,8 +20,13 @@ class Product:
             raise ValueError("Stock cannot go below 0")
         self._stock = value
 
+    def can_sell(self, qty):
+        return qty > 0 and qty <= self.stock
+
     def sell(self, qty):
-        self.stock = self.stock - qty   # the setter checks this too
+        if not self.can_sell(qty):
+            return 0.0  # refuse: nothing is sold
+        self.stock = self.stock - qty   # goes through the setter
         return self.price * qty
 
 
@@ -29,4 +34,5 @@ soap = Product("Soap", 28.50, 20)
 print(f"With VAT: ₱{soap.price_with_vat:,.2f}")
 soap.sell(15)
 print("Stock left:", soap.stock)
-soap.sell(10)                      # only 5 left!
+print("Sell 10 more:", soap.sell(10))   # sell() refuses
+soap.stock = -3                         # the setter refuses

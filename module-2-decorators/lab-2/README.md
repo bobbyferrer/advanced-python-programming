@@ -33,7 +33,7 @@ python3 inventory.py
 ```
 
 > [!TIP]
-> In this lab, delete your old Lab 1 test code below the class. Each step tells you exactly which test code to use.
+> In this lab, keep only the **Product** class and the lines that make egg, noodles and kape. Delete the rest of your Lab 1 code: the other test code, mark_down() and the Customer class. Each step tells you exactly which test code to use.
 
 ## Starter code
 
@@ -58,7 +58,12 @@ class Product:
     # TODO (Step 2): add @staticmethod peso(amount)
     # TODO (Step 3): add @classmethod from_csv(cls, line)
 
+    def can_sell(self, qty):
+        return qty > 0 and qty <= self.stock
+
     def sell(self, qty):
+        if not self.can_sell(qty):
+            return 0.0              # refuse: nothing is sold
         self.stock = self.stock - qty
         return self.price * qty
 
@@ -230,10 +235,10 @@ Products made: 6
 Egg stock value: ₱270.00
 Egg - ₱9.50
 Traceback (most recent call last):
-  File "C:\module2\inventory.py", line 66, in <module>
+  File "C:\module2\inventory.py", line 71, in <module>
     egg.price = -5            # refused: raises ValueError
     ^^^^^^^^^
-  File "C:\module2\inventory.py", line 38, in price
+  File "C:\module2\inventory.py", line 43, in price
     raise ValueError("Price cannot be negative")
 ValueError: Price cannot be negative
 ```
@@ -255,7 +260,7 @@ ValueError: Price cannot be negative
 
 - Add a property `price_with_vat` that returns the price plus 12% VAT. `Soap` at ₱28.50 should show **₱31.92**.
 - Give `stock` a setter too, so stock can never go below 0 (raise `ValueError("Stock cannot go below 0")`).
-- Test it: make Soap with 20 in stock, sell 15, print the stock, then try to sell 10 more. What stops the sale, `sell()` or the setter?
+- Test it: make Soap with 20 in stock, sell 15, print the stock, then print `soap.sell(10)`. After that, try `soap.stock = -3`. Which one does `sell()` refuse, and which one does the setter refuse?
 
 ## Think about it
 

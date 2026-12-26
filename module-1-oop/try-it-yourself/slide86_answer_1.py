@@ -1,4 +1,4 @@
-# Module 1, slide 84: One possible answer for the carinderia menu
+# Module 1, slide 86: One possible answer for the carinderia menu
 class MenuItem:
     def __init__(self, name, price):
         self.name = name

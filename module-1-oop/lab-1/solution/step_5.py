@@ -4,7 +4,12 @@ class Product:
         self.price = price
         self.stock = stock
 
+    def can_sell(self, qty):
+        return qty > 0 and qty <= self.stock
+
     def sell(self, qty):
+        if not self.can_sell(qty):
+            return 0.0              # refuse: nothing is sold
         self.stock = self.stock - qty
         return self.price * qty  # amount to collect
 
@@ -31,6 +36,9 @@ amount = egg.sell(6)
 print(f"Sold 6 eggs. Collect ₱{amount:,.2f}")
 print("Eggs left:", egg.stock)
 
+print("Sell 100 eggs:", egg.sell(100))   # refused: only 24 left
+print("Eggs left:", egg.stock)
+
 egg.restock(12)
 print("Eggs after restock:", egg.stock)
 print(f"Kape stock value: ₱{kape.stock_value():,.2f}")
@@ -53,12 +61,3 @@ print("--- Passing by reference ---")
 print("Before:", egg)
 mark_down(egg, 1.00)
 print("After:", egg)
-
-
-def swap_in_new(product):
-    product = Product("Duck egg", 14.00, 10)
-    print("Inside:", product)
-
-
-swap_in_new(egg)
-print("Outside:", egg)

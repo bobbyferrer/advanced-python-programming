@@ -14,6 +14,7 @@ problem, then compare with the `_fixed.py` file.
 **Exercises**
 
 - [Lab 1: Sari-sari store inventory](lab-1) and [its answers, explained](lab-1/solution)
+- [Repair exercise: fix a teammate's class](repair-exercise) and [its answers, explained](repair-exercise/solution)
 - [Try it yourself: 3 short tasks](try-it-yourself), each with an explained answer
 
 ### Topic 2: What is an Object?
@@ -110,5 +111,5 @@ The tasks and the explanations are on the [Try it yourself page](try-it-yourself
 
 | Slide | What it shows | File |
 |---|---|---|
-| 84 | One possible answer for the carinderia menu | [slide84_answer_1.py](try-it-yourself/slide84_answer_1.py) |
-| 85 | a, b and c: which are the same object? | [slide85_answer_3.py](try-it-yourself/slide85_answer_3.py) |
+| 86 | One possible answer for the carinderia menu | [slide86_answer_1.py](try-it-yourself/slide86_answer_1.py) |
+| 87 | a, b and c: which are the same object? | [slide87_answer_3.py](try-it-yourself/slide87_answer_3.py) |

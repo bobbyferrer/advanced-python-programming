@@ -109,10 +109,10 @@ Full file: [step_4.py](step_4.py)
 Egg stock value: ₱270.00
 Egg - ₱9.50
 Traceback (most recent call last):
-  File "C:\module2\inventory.py", line 66, in <module>
+  File "C:\module2\inventory.py", line 71, in <module>
     egg.price = -5            # refused: raises ValueError
     ^^^^^^^^^
-  File "C:\module2\inventory.py", line 38, in price
+  File "C:\module2\inventory.py", line 43, in price
     raise ValueError("Price cannot be negative")
 ValueError: Price cannot be negative
 ```
@@ -152,8 +152,13 @@ Full file: [inventory_challenge.py](inventory_challenge.py)
             raise ValueError("Stock cannot go below 0")
         self._stock = value
 
+    def can_sell(self, qty):
+        return qty > 0 and qty <= self.stock
+
     def sell(self, qty):
-        self.stock = self.stock - qty   # the setter checks this too
+        if not self.can_sell(qty):
+            return 0.0  # refuse: nothing is sold
+        self.stock = self.stock - qty   # goes through the setter
         return self.price * qty
 ```
 
@@ -162,12 +167,10 @@ Full file: [inventory_challenge.py](inventory_challenge.py)
 ```text
 With VAT: ₱31.92
 Stock left: 5
+Sell 10 more: 0.0
 Traceback (most recent call last):
-  File "C:\module2\challenge.py", line 32, in <module>
-    soap.sell(10)                      # only 5 left!
-    ^^^^^^^^^^^^^
-  File "C:\module2\challenge.py", line 24, in sell
-    self.stock = self.stock - qty   # the setter checks this too
+  File "C:\module2\challenge.py", line 38, in <module>
+    soap.stock = -3                         # the setter refuses
     ^^^^^^^^^^
   File "C:\module2\challenge.py", line 20, in stock
     raise ValueError("Stock cannot go below 0")
@@ -178,11 +181,13 @@ ValueError: Stock cannot go below 0
 
 1. `price_with_vat` is worked out from the price: ₱28.50 × 1.12 = ₱31.92.
 2. `soap.sell(15)` sets `self.stock = 20 - 15`. The setter accepts 5.
-3. `soap.sell(10)` tries `self.stock = 5 - 10`. The setter gets -5 and raises the error.
+3. `soap.sell(10)` prints `0.0`. `can_sell(10)` is `False`, so `sell()` refuses and never touches the stock.
+4. `soap.stock = -3` skips `sell()`. The setter gets -3 and raises the error.
 
-**Why the setter stops the sale, not sell()**
+**Why have both checks?**
 
-- `sell()` has no check at all. The rule lives in the setter, so **every** piece of code that changes stock is protected: `sell()`, `restock()`, `__init__` and any method you add later.
+- `can_sell()` is a polite answer for a normal situation. A customer asks for too much, you say no, and the program keeps running.
+- The setter is the last guard. It stops **every** piece of code that tries to save a negative stock, including code that forgets to ask `can_sell()` first.
 - `price_with_vat` has no setter, so nobody can set it by hand and make it disagree with the price.
 
 ## Think about it: answers

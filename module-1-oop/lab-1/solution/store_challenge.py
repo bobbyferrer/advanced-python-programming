@@ -4,7 +4,12 @@ class Product:
         self.price = price
         self.stock = stock
 
+    def can_sell(self, qty):
+        return qty > 0 and qty <= self.stock
+
     def sell(self, qty):
+        if not self.can_sell(qty):
+            return 0.0              # refuse: nothing is sold
         self.stock = self.stock - qty
         return self.price * qty
 

@@ -1,4 +1,4 @@
-# Module 1, slide 85: a, b and c: which are the same object?
+# Module 1, slide 87: a, b and c: which are the same object?
 class Wallet:
     def __init__(self, owner, balance):
         self.owner = owner
