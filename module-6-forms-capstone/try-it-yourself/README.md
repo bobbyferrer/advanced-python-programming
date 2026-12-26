@@ -48,6 +48,8 @@ File: [slide80_task1_contact_detail.html](slide80_task1_contact_detail.html). Ke
 
 Change `SendMoneyForm.clean_amount()` so a send above ₱5,000 shows **You can send at most ₱5,000 at a time.**
 
+> **Practice only:** remove this limit before you submit your project. It hides the **Short by** error you need for your screenshot, and the automatic test `test_send_too_much_shows_error` fails while the limit is there.
+
 *Hint: one more `if` and one more `raise`, before the `return`.*
 
 <details>

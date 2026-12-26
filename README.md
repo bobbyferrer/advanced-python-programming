@@ -2,8 +2,11 @@
 
 The code for every module and lab in the course, ready to download and run.
 
+**New here?** Start with [Module 0: set up your computer](module-0-setup). It ends with a ready test that tells you if anything is missing.
+
 | Module | Slide examples | Exercise | Answers, explained | Short tasks |
 |---|---|---|---|---|
+| 0. Start Here | [module-0-setup](module-0-setup) | [Ready test](module-0-setup) | | |
 | 1. Object-Oriented Programming | [module-1-oop](module-1-oop) | [Lab 1: store inventory](module-1-oop/lab-1) | [Lab 1 answers](module-1-oop/lab-1/solution) | [Try it yourself](module-1-oop/try-it-yourself) |
 | 2. Decorators | [module-2-decorators](module-2-decorators) | [Lab 2: upgrade the inventory](module-2-decorators/lab-2) | [Lab 2 answers](module-2-decorators/lab-2/solution) | [Try it yourself](module-2-decorators/try-it-yourself) |
 | 3. Inheritance and Polymorphism | [module-3-inheritance-polymorphism](module-3-inheritance-polymorphism) | [Lab 3: fare calculator](module-3-inheritance-polymorphism/lab-3) | [Lab 3 answers](module-3-inheritance-polymorphism/lab-3/solution) | [Try it yourself](module-3-inheritance-polymorphism/try-it-yourself) |

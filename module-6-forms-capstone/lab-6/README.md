@@ -4,7 +4,7 @@
 
 | Module | Time | You need |
 |---|---|---|
-| 6 · Django Forms | about 95 minutes + demo rehearsal | Your PesoWallet Part 1 project from Lab 5 (or [checkpoint-2](../../module-5-django-foundations/checkpoint-2)), with the sample data loaded |
+| 6 · Django Forms and Capstone | about 95 minutes + demo rehearsal | Your PesoWallet Part 1 project from Lab 5 (or [checkpoint-2](../../module-5-django-foundations/checkpoint-2)), with the sample data loaded |
 
 **You will use:** ListView / DetailView, get_queryset() / get_context_data(), `slug + get_absolute_url()`, `Http404`, custom exceptions, `ModelForm`, `clean_<field>()`, try / except / else / finally, `messages`, `Post/Redirect/Get`, `logging`
 
@@ -176,7 +176,7 @@ urlpatterns = [
        class="{% if kind == 'IN' %}active{% endif %}">Cash in</a>
     <a href="?kind=OUT"
        class="{% if kind == 'OUT' %}active{% endif %}">Sent</a>
-  
+  </div>
   <ul class="tx-list">
     {% for tx in transactions %}
       <li>
@@ -212,7 +212,7 @@ urlpatterns = [
         <a href="?kind={{ kind }}&page={{ page_obj.next_page_number }}">
           Older →</a>
       {% endif %}
-    
+    </div>
   {% endif %}
 </section>
 {% endblock %}
@@ -339,7 +339,7 @@ Replace `dashboard.html`: a History button, contacts and rows that are links, an
   <div class="actions">
     <a class="action" href="{% url 'wallet:history' %}">
       <span>☰</span>History</a>
-  
+  </div>
 </section>
 
 <section class="card">
@@ -358,14 +358,14 @@ Replace `dashboard.html`: a History button, contacts and rows that are links, an
     {% empty %}
       <p class="muted">No contacts yet. Add one in the admin.</p>
     {% endfor %}
-  
+  </div>
 </section>
 
 <section class="card">
   <div class="card-head">
     <h2>Recent activity</h2>
     <a href="{% url 'wallet:history' %}">See all</a>
-  
+  </div>
   <ul class="tx-list">
     {% for tx in recent %}
       <li>
@@ -630,7 +630,7 @@ def cash_in(request):
         {% for error in field.errors %}
           <p class="error">{{ error }}</p>
         {% endfor %}
-      
+      </div>
     {% endfor %}
     <button class="btn btn-block" type="submit">Cash in</button>
   </form>
@@ -902,7 +902,7 @@ urlpatterns = [
         {% for error in field.errors %}
           <p class="error">{{ error }}</p>
         {% endfor %}
-      
+      </div>
     {% endfor %}
     <button class="btn btn-block" type="submit">Send now</button>
   </form>
@@ -932,7 +932,7 @@ urlpatterns = [
       <span>➜</span>Send money</a>
     <a class="action" href="{% url 'wallet:history' %}">
       <span>☰</span>History</a>
-  
+  </div>
 ```
 
 **wallet/templates/wallet/contact_detail.html · inside the profile card, after the mobile number**

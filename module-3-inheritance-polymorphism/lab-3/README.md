@@ -74,7 +74,7 @@ class Ride:
 
 ### Step 1: The parent class Ride
 
-`Ride` holds what every ride has in common: a `route`. It also has a `fare(km)` method, but a plain Ride has no fare rule, so it **raises** `NotImplementedError("Child must define fare()")`. That forces every child class to write its own.
+`Ride` holds what every ride has in common: a `route`. It also has a `fare(km)` method, but a plain Ride has no fare rule, so it **raises** `NotImplementedError("Child must define fare()")`. That forces every child class to write its own. You will learn **raise** in Module 4. For now, type the line as shown.
 
 Test code:
 

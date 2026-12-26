@@ -257,7 +257,7 @@ wallet/
 
   <main class="page">
     {% for message in messages %}
-      <div class="alert alert-{{ message.tags }}">{{ message }}
+      <div class="alert alert-{{ message.tags }}">{{ message }}</div>
     {% endfor %}
     {% block content %}{% endblock %}
   </main>
@@ -686,11 +686,11 @@ Then replace dashboard.html: the balance card, the contacts with photo or initia
           <span class="avatar">{{ contact.initials }}</span>
         {% endif %}
         <span>{{ contact.name }}</span>
-      
+      </div>
     {% empty %}
       <p class="muted">No contacts yet. Add one in the admin.</p>
     {% endfor %}
-  
+  </div>
 </section>
 
 <section class="card">
@@ -711,7 +711,7 @@ Then replace dashboard.html: the balance card, the contacts with photo or initia
           <span class="tx-amount {% if tx.is_cash_in %}in{% endif %}">
             {{ tx.display_amount }}
           </span>
-        
+        </div>
       </li>
     {% empty %}
       <li class="muted">No transactions yet. Add one in the admin.</li>
