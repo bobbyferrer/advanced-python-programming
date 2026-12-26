@@ -4,7 +4,7 @@ This page has the answer to every step of [Lab 5](../README.md), how it works, a
 
 The Lab 5 exercise gives you every file, so there is no hidden code here. This page explains **how each part works and why it is built that way**. The finished code is in [checkpoint-1](../../checkpoint-1) (end of Part B) and [checkpoint-2](../../checkpoint-2) (end of Part D).
 
-## Part A: Project setup (Steps 1 to 5)
+## Part A: Project setup (Steps 1 to 6)
 
 **How it works**
 
@@ -12,14 +12,16 @@ The Lab 5 exercise gives you every file, so there is no hidden code here. This p
 2. `requirements.txt` lists the exact versions you installed, so another person can install the same ones with `pip install -r requirements.txt`.
 3. `startproject wallet_site .` makes the **project**: the settings and the main URL list. The dot puts `manage.py` in the current folder.
 4. `startapp wallet` makes the **app**: the folder for your own models, views and templates.
+5. `local_key.py` holds your **secret key**. `settings.py` imports it, so Django works as before. `.gitignore` tells Git to skip that file.
 
 **Why it is done this way**
 
 - Two projects may need different Django versions. Separate environments keep them from breaking each other.
 - Django only looks for models, templates and static files in apps listed in `INSTALLED_APPS`. That is why you must add `"wallet"`.
 - `TIME_ZONE = "Asia/Manila"` makes dates show in Philippine time. With UTC, something you save at 7 AM in Manila would show yesterday's date.
+- Django uses the secret key to protect logins. Anyone can read a public repository, so the key must stay on your computer. The finished code in this course keeps a practice key in `settings.py`, so that you can run it right away. Never do that with a real site.
 
-## Part B: The home page from a template (Steps 6 to 10)
+## Part B: The home page from a template (Steps 7 to 11)
 
 ### URLs
 
@@ -86,7 +88,7 @@ class DashboardView(TemplateView):
 - The folder is `wallet/templates/wallet/`, with the app name twice. Django puts the templates of all apps together, so the second `wallet` stops your `dashboard.html` from mixing with another app's file of the same name.
 - `{% load static %}` must come before `{% static %}`, because the tag does not exist until it is loaded.
 
-## Part C: Models, migrations and photos (Steps 11 to 14)
+## Part C: Models, migrations and photos (Steps 12 to 15)
 
 ### TimeStampedModel
 
@@ -205,7 +207,7 @@ class Transaction(TimeStampedModel):
 - You can read the plan before it changes the database, and other people can run the same plan on their own copy.
 - Static files are part of your code (CSS). Media files come from users (photos). They are kept apart, so your code folder does not fill up with uploads.
 
-## Part D: The admin and real data (Steps 15 to 18)
+## Part D: The admin and real data (Steps 16 to 19)
 
 ```python
 @admin.register(Contact)

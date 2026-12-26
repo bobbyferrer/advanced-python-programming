@@ -8,6 +8,7 @@ You finish the e-wallet as **PesoWallet Part 2**. Each project folder below is c
 | [cash-in-version-1](cash-in-version-1) | 43-47 | Checkpoint 3 plus the first, short version of the Cash in form |
 | [checkpoint-4](checkpoint-4) | 51-67 | Cash in and Send money with validation, error and success messages, and logging. **The finished app** |
 | [try-it-yourself](try-it-yourself) | 80-82 | Three short practice tasks, each with an explained answer |
+| [put-pesowallet-online](put-pesowallet-online) | | Optional handout for after the course: put your app on the internet |
 
 ## Run a project
 

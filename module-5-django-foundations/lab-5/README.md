@@ -4,7 +4,7 @@
 
 | Module | Time | You need |
 |---|---|---|
-| 5 · Django Foundations | about 85 minutes (Checkpoint 1 ≈ 40, Checkpoint 2 ≈ 45) | Python 3.12/3.13, internet once (pip), 1–3 photos for your contacts (PNG or JPG, optional) |
+| 5 · Django Foundations | about 88 minutes (Checkpoint 1 ≈ 43, Checkpoint 2 ≈ 45) | Python 3.12/3.13, internet once (pip), 1–3 photos for your contacts (PNG or JPG, optional) |
 
 **You will use:** `venv`, startproject / startapp, `path() + include()`, `TemplateView`, template inheritance, static files, models + migrations, abstract base model, `TextChoices`, `ForeignKey`, ImageField + Pillow, `admin`, `fixtures`
 
@@ -13,7 +13,7 @@
 
 ## Part A · Project setup
 
-*about 20 min*
+*about 23 min*
 
 ### Step 1: Make the project folder and the virtual environment
 
@@ -157,11 +157,56 @@ TIME_ZONE = "Asia/Manila"     # was "UTC"
 > [!NOTE]
 > With UTC, a cash in at 7 AM in Manila would be saved with yesterday's date. The time zone makes every date and time on your receipts Philippine time.
 
+### Step 6: Move the secret key into its own file
+
+Django made a **secret key** for your project. It protects logins, so it must never reach GitHub. Create the new file `wallet_site/local_key.py`. Then open `wallet_site/settings.py`, **cut** the line that starts with `SECRET_KEY =`, and paste it into the new file. Your own key looks different from this one:
+
+**wallet_site/local_key.py · new file**
+
+```python
+SECRET_KEY = 'django-insecure-…your own long key…'
+```
+
+In `settings.py`, type this line in the place where the key was:
+
+**wallet_site/settings.py · in place of the old line**
+
+```python
+from .local_key import SECRET_KEY
+```
+
+In the `mywallet` folder, next to `manage.py`, create a file named `.gitignore`. The name starts with a dot. It lists what Git must **not** upload:
+
+**mywallet/.gitignore · new file**
+
+```text
+.venv/
+__pycache__/
+db.sqlite3
+media/
+local_key.py
+```
+
+**Terminal · same on every system**
+
+```bash
+python manage.py check
+```
+
+**✓ You should see**
+
+```text
+System check identified no issues (0 silenced).
+```
+
+> [!WARNING]
+> See `ModuleNotFoundError: No module named 'wallet_site.local_key'`? The file has another name or is in the wrong folder. It belongs beside `settings.py`. Keep it in your zip when you submit, because PesoWallet does not start without it. The course code on GitHub keeps a practice key in settings.py, so that you can run it right away.
+
 ## Part B · Checkpoint 1: a home page from a template
 
 *about 20 min*
 
-### Step 6: Connect the URLs
+### Step 7: Connect the URLs
 
 The project's `urls.py` sends every address to the app's own `urls.py`. Create `wallet/urls.py` yourself: startapp does not make it.
 
@@ -192,7 +237,7 @@ urlpatterns = [
 ]
 ```
 
-### Step 7: Write DashboardView with sample data
+### Step 8: Write DashboardView with sample data
 
 `DashboardView` **inherits** from Django's `TemplateView` (Module 3). You **override** `get_context_data()`: call `super()` first, then add your own data. For now the wallet and the recent transactions are plain dicts and lists. Part D swaps them for the database.
 
@@ -217,7 +262,7 @@ class DashboardView(TemplateView):
         return context
 ```
 
-### Step 8: Create the templates: base.html and dashboard.html
+### Step 9: Create the templates: base.html and dashboard.html
 
 Templates live in a folder **inside the app**, with the app's name repeated. The path matters:
 
@@ -293,7 +338,7 @@ wallet/
 > [!NOTE]
 > **Template inheritance** works like class inheritance: `dashboard.html` **extends** the parent and **overrides** only the `title` and `content` blocks. `{% extends %}` must be the first tag.
 
-### Step 9: Add the CSS file
+### Step 10: Add the CSS file
 
 **Folder tree**
 
@@ -310,7 +355,7 @@ Typing CSS is not the goal of this lab. Copy [style.css](../checkpoint-1/wallet/
 > [!TIP]
 > Change the colors at the top of style.css to make the wallet yours.
 
-### Step 10: Run it: that's Checkpoint 1
+### Step 11: Run it: that's Checkpoint 1
 
 Restart the server (Ctrl+C, then run it again) so Django finds the new template and static folders. Open **http://127.0.0.1:8000/**.
 
@@ -328,6 +373,7 @@ python manage.py runserver
 
 - [ ] venv on, Django 5.2 installed, requirements.txt saved
 - [ ] wallet_site project and wallet app created
+- [ ] SECRET_KEY is in `wallet_site/local_key.py`, and .gitignore lists that file
 - [ ] `"wallet"` in INSTALLED_APPS and `TIME_ZONE = "Asia/Manila"`
 - [ ] wallet/urls.py included in wallet_site/urls.py
 - [ ] base.html with title and content blocks, and the CSS
@@ -338,7 +384,7 @@ python manage.py runserver
 
 *about 25 min*
 
-### Step 11: Install Pillow
+### Step 12: Install Pillow
 
 `ImageField` needs the **Pillow** library to read images. Install it in the venv and update requirements.txt.
 
@@ -355,7 +401,7 @@ pip freeze > requirements.txt
 Successfully installed pillow-13.0.0
 ```
 
-### Step 12: Write the models: TimeStampedModel, Wallet, Contact and Transaction
+### Step 13: Write the models: TimeStampedModel, Wallet, Contact and Transaction
 
 Replace everything in `wallet/models.py`. `TimeStampedModel` is an **abstract base model**: it has no table of its own. The other three **inherit** its `created_at` and `updated_at` fields (Module 3). `@property` and `@classmethod` are the decorators from Module 2.
 
@@ -455,7 +501,7 @@ class Transaction(TimeStampedModel):
 - `ForeignKey`: a sent transaction belongs to one contact. A cash in has none, so it may be empty (`null=True, blank=True`). `PROTECT` stops you from deleting a contact who still has transactions.
 - Amounts are always positive. The kind decides the sign: that's what `display_amount` checks.
 
-### Step 13: Make and apply the migration
+### Step 14: Make and apply the migration
 
 A **migration** is a file that tells the database how to change. Run both commands in terminal 2:
 
@@ -511,7 +557,7 @@ Running migrations:
 > [!WARNING]
 > makemigrations stops with `(models.E006) The field 'contact' clashes with the field 'contact' from model 'wallet.timestampedmodel'.`? You forgot `abstract = True`. Add the Meta class and run makemigrations again.
 
-### Step 14: Tell Django where uploaded photos go
+### Step 15: Tell Django where uploaded photos go
 
 Add these lines at the bottom of `wallet_site/settings.py`:
 
@@ -550,7 +596,7 @@ urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 
 *about 20 min*
 
-### Step 15: Create a superuser (your admin login)
+### Step 16: Create a superuser (your admin login)
 
 **Terminal · same on every system**
 
@@ -571,7 +617,7 @@ Superuser created successfully.
 > [!TIP]
 > The password stays invisible while you type. That is normal. Remember it: you need it in the next step.
 
-### Step 16: Register the three models in the admin
+### Step 17: Register the three models in the admin
 
 **wallet/admin.py**
 
@@ -604,7 +650,7 @@ class TransactionAdmin(admin.ModelAdmin):
 - Each admin class inherits from `admin.ModelAdmin` and only changes a few settings (Module 3).
 - `prepopulated_fields` fills the slug from the name as you type: Maria Santos → maria-santos.
 
-### Step 17: Add your data: by hand, or load the sample
+### Step 18: Add your data: by hand, or load the sample
 
 Start the server, open **http://127.0.0.1:8000/admin/** and log in. Then pick **one** way:
 
@@ -634,7 +680,7 @@ Installed 13 object(s) from 1 fixture(s)
 > [!TIP]
 > Check your project folder: a new `media/contacts/` folder now holds the photo. The database only keeps its path.
 
-### Step 18: Show the database data on your page: that's Checkpoint 2
+### Step 19: Show the database data on your page: that's Checkpoint 2
 
 Change the view: the wallet, the newest transactions and the contacts now come from the database, through your class methods.
 
@@ -766,7 +812,7 @@ Try every step yourself first. Then open **[the answers, explained](solution)**.
 | `OperationalError: no such table: wallet_wallet` | You didn't migrate | makemigrations, then migrate |
 | `RuntimeError: Model class … isn't in an application in INSTALLED_APPS.` | App not listed | Add "wallet" to INSTALLED_APPS |
 | `NameError: name 'Contact' is not defined` | Transaction written above Contact | Put class Contact first |
-| The photo shows only its alt text; 404 for /media/… | `static()` missing from project urls.py | Add the two static() lines (Step 14) |
+| The photo shows only its alt text; 404 for /media/… | `static()` missing from project urls.py | Add the two static() lines (Step 15) |
 
 > [!TIP]
 > Still stuck? The Module 5 deck has an **Error lookup** slide and a Common mistake slide for most errors above.
